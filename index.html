@@ -105,6 +105,11 @@ body {
         aspect-ratio: 1767 / 809;
     }
 }
+#youtubePlayer,
+#youtubePlayer iframe {
+    width: 100%;
+    height: 100%;
+}
 </style>
 </head>
 
@@ -119,15 +124,9 @@ body {
         onclick="startVideo()">
     </button>
 </div>
-
 <div id="videoScreen">
-    <video id="rickVideo" controls playsinline
-           onended="showRickroll()">
-        <source src="rickroll.mp4" type="video/mp4">
-        Your browser does not support video playback.
-    </video>
+    <div id="youtubePlayer"></div>
 </div>
-
 <div id="rickrolled">
     <h1>YOU GOT RICKROLLED!</h1>
     <h2>BY NEELESH BHATT 😂</h2>
@@ -135,16 +134,34 @@ body {
 </div>
 
 <script>
+let player;
+
 function startVideo() {
-    const screen = document.getElementById("videoScreen");
-    const video = document.getElementById("rickVideo");
+    document.getElementById("videoScreen").style.display = "flex";
 
-    screen.style.display = "flex";
-    video.currentTime = 0;
-
-    video.play().catch(() => {
-        alert("Tap the video play button to start playback.");
-    });
+    if (!player) {
+        player = new YT.Player("youtubePlayer", {
+            videoId: "dQw4w9WgXcQ",
+            playerVars: {
+                autoplay: 1,
+                controls: 1,
+                playsinline: 1
+            },
+            events: {
+                onReady: function(event) {
+                    event.target.playVideo();
+                },
+                onStateChange: function(event) {
+                    if (event.data === YT.PlayerState.ENDED) {
+                        showRickroll();
+                    }
+                }
+            }
+        });
+    } else {
+        player.seekTo(0);
+        player.playVideo();
+    }
 }
 
 function showRickroll() {
@@ -152,6 +169,8 @@ function showRickroll() {
     document.getElementById("rickrolled").style.display = "flex";
 }
 </script>
+
+<script src="https://www.youtube.com/iframe_api"></script>
 
 </body>
 </html>

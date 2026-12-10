@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FREE GTA 6 SERVICE LIVE NOW</title>
+<title>GTA 6 - Free Online Service</title>
 
 <style>
 * {
@@ -13,166 +13,143 @@
 }
 
 body {
-    height: 100vh;
-    overflow: hidden;
-    background: linear-gradient(135deg, #ff8acb, #7652b9, #24235e);
+    background: #09000d;
     font-family: Arial, sans-serif;
-    color: white;
+    overflow-x: hidden;
 }
 
-.container {
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
+.hero {
+    width: 100%;
+    position: relative;
+    aspect-ratio: 1767 / 809;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Invisible clickable area over the PLAY NOW button */
+.play-button {
+    position: absolute;
+    left: 17.5%;
+    top: 83.5%;
+    width: 20.5%;
+    height: 13%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.play-button:focus-visible {
+    outline: 3px solid white;
+    border-radius: 15px;
+}
+
+#videoScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: black;
+    z-index: 10;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    padding: 15px;
-    background: linear-gradient(
-        to bottom,
-        rgba(255,120,190,.2),
-        rgba(20,10,60,.65)
-    );
 }
 
-.logo {
-    font-size: clamp(65px, 14vw, 130px);
-    font-weight: 1000;
-    font-family: Georgia, serif;
-    letter-spacing: -8px;
-    color: #fff;
-    text-shadow:
-        4px 4px #fa5eae,
-        8px 8px #292060;
+#rickVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
-.logo span {
-    display: block;
-    font-size: 25px;
-    letter-spacing: 8px;
-    color: #fff;
-}
-
-h2 {
-    font-size: clamp(20px, 4vw, 35px);
-    margin: 20px 0;
-    color: #fff;
-    text-shadow: 2px 2px #c52d88;
-}
-
-.characters {
-    font-size: 85px;
-    margin: 10px;
-    filter: drop-shadow(5px 5px 5px #222);
-}
-
-button {
-    padding: 20px 55px;
-    font-size: 25px;
-    font-weight: bold;
-    background: #ffdc73;
-    border: 3px solid white;
-    border-radius: 8px;
-    color: #39245c;
-    cursor: pointer;
-    box-shadow: 0 0 25px #ffb4df;
-    transition: .3s;
-}
-
-button:hover {
-    transform: scale(1.1);
-    background: white;
-}
-
-#rickroll {
+#rickrolled {
     display: none;
-    animation: appear 1s ease;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: linear-gradient(135deg, #170020, #a00086, #ff668e);
+    color: white;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
 }
 
-#rickroll h1 {
-    font-size: clamp(35px, 8vw, 75px);
-    color: #fff;
-    text-shadow: 4px 4px #ff319d;
-    animation: bounce .6s infinite alternate;
+#rickrolled h1 {
+    font-size: clamp(35px, 7vw, 85px);
+    font-weight: 1000;
+    text-shadow: 5px 5px 0 #27002e;
+    animation: pop 0.8s infinite alternate;
 }
 
-#rickroll h2 {
-    color: #ffe47a;
-    margin-top: 25px;
+#rickrolled h2 {
+    font-size: clamp(25px, 4vw, 55px);
+    margin-top: 20px;
+    animation: bounce 1s infinite;
 }
 
-.dancer {
-    font-size: 130px;
-    animation: dance .5s infinite alternate;
-}
-
-@keyframes dance {
-    from { transform: rotate(-15deg) translateY(0); }
-    to { transform: rotate(15deg) translateY(-20px); }
-}
-
-@keyframes bounce {
+@keyframes pop {
     from { transform: scale(1); }
     to { transform: scale(1.08); }
 }
 
-@keyframes appear {
-    from { opacity: 0; transform: scale(.5); }
-    to { opacity: 1; transform: scale(1); }
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        aspect-ratio: 1767 / 809;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container" id="main">
+<div class="hero">
+    <img src="design.webp" alt="GTA-inspired website design">
 
-    <div class="logo">
-        VI
-        <span>GRAND THEFT AUTO</span>
-    </div>
-
-    <h2>FREE GTA 6 SERVICE LIVE NOW</h2>
-
-    <div class="characters">🕶️ 👩🏻</div>
-
-    <button onclick="startPrank()">▶ PLAY NOW</button>
-
+    <button
+        class="play-button"
+        aria-label="Play Now"
+        onclick="startVideo()">
+    </button>
 </div>
 
-<div class="container" id="rickroll">
+<div id="videoScreen">
+    <video id="rickVideo" controls playsinline
+           onended="showRickroll()">
+        <source src="rickroll.mp4" type="video/mp4">
+        Your browser does not support video playback.
+    </video>
+</div>
 
-    <h1>😂 YOU GOT RICKROLLED!</h1>
-
-    <div class="dancer">🕺</div>
-
-    <h2>BY NEELESH BHATTI</h2>
-
-    <p>GOTCHA! 🎵</p>
-
+<div id="rickrolled">
+    <h1>YOU GOT RICKROLLED!</h1>
+    <h2>BY NEELESH BHATT 😂</h2>
+    <p style="margin-top:25px;font-size:25px;">🎉 GOTCHA! 🎉</p>
 </div>
 
 <script>
-function startPrank() {
+function startVideo() {
+    const screen = document.getElementById("videoScreen");
+    const video = document.getElementById("rickVideo");
 
-    document.getElementById("main").style.display = "none";
+    screen.style.display = "flex";
+    video.currentTime = 0;
 
-    document.getElementById("rickroll").style.display = "flex";
+    video.play().catch(() => {
+        alert("Tap the video play button to start playback.");
+    });
+}
 
-    const audio = document.createElement("iframe");
-
-    audio.src =
-    "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1";
-
-    audio.allow = "autoplay; encrypted-media";
-
-    audio.style.position = "absolute";
-    audio.style.width = "1px";
-    audio.style.height = "1px";
-    audio.style.opacity = "0";
-
-    document.body.appendChild(audio);
-
+function showRickroll() {
+    document.getElementById("videoScreen").style.display = "none";
+    document.getElementById("rickrolled").style.display = "flex";
 }
 </script>
 
